@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TZ GO — 內部競價管理工具</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e5e0d8;
+        --accent: #e64a33;
+        --black: #000000;
+        --gray: #4a4a4a;
+        --divider: #bdbdbd;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--black);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--black);
+        padding: 16px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 32px;
+      }
+
+      nav a {
+        color: var(--black);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 400;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 32px 80px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 10vw, 96px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -2px;
+        margin-bottom: 24px;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero p {
+        font-size: 20px;
+        color: var(--gray);
+        max-width: 480px;
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 32px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      section h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--black);
+      }
+
+      section h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 32px 0 16px;
+      }
+
+      section p {
+        margin-bottom: 16px;
+        color: var(--gray);
+      }
+
+      section ul {
+        margin-left: 24px;
+        margin-bottom: 16px;
+        color: var(--gray);
+      }
+
+      section li {
+        margin-bottom: 8px;
+      }
+
+      /* Divider */
+      .divider {
+        border: none;
+        border-top: 1px solid var(--divider);
+        margin: 0 32px;
+        max-width: 896px;
+      }
+
+      /* Support Section */
+      #support {
+        background-color: var(--black);
+        color: var(--white);
+        max-width: none;
+        padding: 80px 32px;
+      }
+
+      #support .content {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      #support h2 {
+        color: var(--white);
+        border-bottom-color: var(--white);
+      }
+
+      #support p {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      #support a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      #support a:hover {
+        text-decoration: underline;
+      }
+
+      .contact-box {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 24px;
+        margin-top: 24px;
+      }
+
+      .contact-box p {
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+
+      .contact-box span {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 32px;
+        text-align: center;
+        border-top: 1px solid var(--divider);
+      }
+
+      footer p {
+        font-size: 14px;
+        color: var(--gray);
+      }
+
+      /* Mobile */
+      @media (max-width: 640px) {
+        nav {
+          padding: 16px;
+        }
+
+        nav ul {
+          gap: 16px;
+        }
+
+        nav a {
+          font-size: 12px;
+        }
+
+        .hero {
+          padding: 100px 16px 60px;
+        }
+
+        section {
+          padding: 60px 16px;
+        }
+
+        #support {
+          padding: 60px 16px;
+        }
+
+        .divider {
+          margin: 0 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">TZ <span>GO</span></div>
+      <ul>
+        <li><a href="#privacy">隱私權政策</a></li>
+        <li><a href="#terms">服務條款</a></li>
+        <li><a href="#support">支援</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <h1>TZ <span>GO</span></h1>
+      <p>內部書籍競價管理工具，追蹤即時榜單與待處理商品。</p>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="privacy">
+      <h2>隱私權政策</h2>
+      <p><strong>最後更新日期：2026 年 3 月 19 日</strong></p>
+
+      <h3>概述</h3>
+      <p>
+        TZ
+        GO（以下簡稱「本應用程式」）是一款專為內部使用設計的企業工具。我們重視您的隱私，並致力於保護您的個人資料。
+      </p>
+
+      <h3>資料收集</h3>
+      <p>本應用程式僅收集以下必要資訊：</p>
+      <ul>
+        <li>登入帳號與密碼（用於身份驗證）</li>
+        <li>使用者建立的待處理商品清單與備註</li>
+      </ul>
+
+      <h3>資料使用</h3>
+      <p>我們收集的資料僅用於：</p>
+      <ul>
+        <li>驗證使用者身份</li>
+        <li>提供個人化的待處理商品管理功能</li>
+      </ul>
+
+      <h3>資料儲存與安全</h3>
+      <p>
+        所有資料均儲存於 Amazon Web Services (AWS)
+        位於東京的伺服器，並採用業界標準的加密技術保護。
+      </p>
+
+      <h3>第三方分享</h3>
+      <p>我們不會將您的個人資料出售、交易或以其他方式轉讓給外部第三方。</p>
+
+      <h3>資料保留</h3>
+      <p>
+        您的資料將在帳號有效期間保留。如需刪除帳號及相關資料，請聯繫系統管理員。
+      </p>
+
+      <h3>政策變更</h3>
+      <p>本隱私權政策如有變更，將於本頁面公布最新版本。</p>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="terms">
+      <h2>服務條款</h2>
+      <p><strong>最後更新日期：2026 年 3 月 19 日</strong></p>
+
+      <h3>接受條款</h3>
+      <p>
+        使用本應用程式即表示您同意遵守本服務條款。如不同意，請勿使用本應用程式。
+      </p>
+
+      <h3>使用資格</h3>
+      <p>本應用程式僅供經授權的內部員工使用。未經授權的存取是被禁止的。</p>
+
+      <h3>使用規範</h3>
+      <p>使用者同意：</p>
+      <ul>
+        <li>不分享登入憑證給未經授權的人員</li>
+        <li>不將本應用程式用於非工作相關用途</li>
+        <li>遵守所有適用的公司政策與法規</li>
+      </ul>
+
+      <h3>智慧財產權</h3>
+      <p>本應用程式及其內容的所有權利均歸開發者所有。</p>
+
+      <h3>免責聲明</h3>
+      <p>
+        本應用程式以「現況」提供，不提供任何明示或暗示的保證。對於因使用本應用程式而產生的任何損害，開發者不承擔責任。
+      </p>
+
+      <h3>條款修改</h3>
+      <p>
+        我們保留隨時修改本服務條款的權利。持續使用本應用程式即表示接受修改後的條款。
+      </p>
+    </section>
+
+    <section id="support">
+      <div class="content">
+        <h2>技術支援</h2>
+        <p>
+          如果您在使用 TZ GO
+          時遇到任何問題，或有任何建議與回饋，歡迎與我們聯繫。
+        </p>
+
+        <div class="contact-box">
+          <p>📧 Email</p>
+          <a href="mailto:dogteeth@gmail.com">dogteeth@gmail.com</a>
+          <br /><br />
+          <span>我們將在 1-2 個工作天內回覆您的訊息。</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 JMC. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
